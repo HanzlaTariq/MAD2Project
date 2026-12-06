@@ -10,6 +10,7 @@ import 'features/auth/session.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
+    await AppConfig.loadOverride();
     AppConfig.validate();
     runApp(const RepairProofApp());
   } catch (e) {

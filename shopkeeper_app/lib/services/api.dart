@@ -67,6 +67,18 @@ class Api extends GetxService {
     clear();
   }
 
+  /// Quick connection test used by the Server address dialog.
+  Future<bool> ping() async {
+    try {
+      final response = await http
+          .get(Uri.parse('${AppConfig.tracking}/healthz'))
+          .timeout(const Duration(seconds: 6));
+      return response.statusCode == 200;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<String> requestReset(String address) async {
     final body = await _send('/auth/reset-request', {'email': address});
     return body['message'].toString();

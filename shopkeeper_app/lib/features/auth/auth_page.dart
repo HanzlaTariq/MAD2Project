@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../core/config.dart';
+import '../../core/safe_dispose.dart';
 import '../../core/theme.dart';
 import '../../services/api.dart';
 import '../../widgets/common.dart';
@@ -24,6 +25,60 @@ class _AuthPageState extends State<AuthPage> {
     email.dispose();
     password.dispose();
     super.dispose();
+  }
+
+  Future<void> changeServer() async {
+    final c = TextEditingController(text: AppConfig.serverOverride ?? '');
+    final value = await Get.dialog<String>(
+      AlertDialog(
+        title: const Text('Server address'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Now using: ${AppConfig.tracking}'),
+              const SizedBox(height: 12),
+              TextField(
+                controller: c,
+                keyboardType: TextInputType.url,
+                decoration: const InputDecoration(
+                  labelText: 'Laptop address, e.g. 192.168.43.20',
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Get.back(), child: const Text('Back')),
+          TextButton(
+            onPressed: () => Get.back(result: ''),
+            child: const Text('Use default'),
+          ),
+          FilledButton(
+            onPressed: () => Get.back(result: c.text),
+            child: const Text('Save & test'),
+          ),
+        ],
+      ),
+    );
+    disposeLater([c]);
+    if (value == null) return;
+    try {
+      await AppConfig.setServer(value);
+    } on FormatException catch (e) {
+      if (mounted) setState(() => message = e.message);
+      return;
+    }
+    if (mounted) setState(() => message = 'Testing ${AppConfig.tracking} …');
+    final ok = await Get.find<Api>().ping();
+    if (mounted) {
+      setState(
+        () => message = ok
+            ? 'Connected to ${AppConfig.tracking} ✓'
+            : 'Saved ${AppConfig.tracking}, but the server cannot be reached. Check that the phone and laptop are on the same hotspot, the server is running and the firewall allows port 8787.',
+      );
+    }
   }
 
   Future<void> submit() async {
@@ -172,6 +227,12 @@ class _AuthPageState extends State<AuthPage> {
                 onPressed: () => Get.toNamed('/privacy'),
                 child: const Text('Privacy & account deletion'),
               ),
+              if (AppConfig.emulators)
+                TextButton.icon(
+                  onPressed: changeServer,
+                  icon: const Icon(Icons.dns_outlined),
+                  label: const Text('Server address'),
+                ),
               if (AppConfig.emulators)
                 notice(
                   'Local development mode · Use fictitious test data only.',
