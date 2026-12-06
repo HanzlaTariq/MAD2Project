@@ -1,0 +1,14 @@
+{
+  "name": "repairproof-workspace",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix server run build && npm --prefix customer_web run build",
+    "server": "npm --prefix server start",
+    "test": "npm --prefix server test",
+    "seed": "node scripts/seed.mjs --local",
+    "test:ui": "node scripts/ui-check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

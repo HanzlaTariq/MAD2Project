@@ -1,0 +1,30 @@
+{
+  "name": "repairproof-server",
+  "private": true,
+  "type": "commonjs",
+  "main": "lib/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node lib/index.js",
+    "dev": "tsc && node lib/index.js",
+    "test": "node --import tsx --test test/*.test.ts",
+    "reset-link": "node lib/reset-link.js",
+    "backup": "node -e \"console.log(require('./lib/store').backup())\""
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "express": "^5.2.1",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
