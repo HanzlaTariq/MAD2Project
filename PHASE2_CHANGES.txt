@@ -1,0 +1,34 @@
+PHASE 2 CHANGES - UI refresh only (RepairProof)
+================================================
+Sirf UI/theme badla gaya hai. Koi logic, API, server, routes, database ya
+text/behaviour change nahi kiya. Class names aur widget signatures same hain.
+
+NEW / UPDATED FILES
+ customer_web/src/style.css
+    -> poora naya theme: gradient brand, glass sticky header, soft shadows,
+       animated status dot, timeline, pill badges, dark mode
+       (prefers-color-scheme), reduced-motion support.
+    -> Responsive: 1500px+ wide screens, tablet (960px), phone (720px),
+       small phone (380px). Buttons mobile par full width.
+    -> Print/receipt styles safe rakhe (hamesha light).
+    -> CSP-safe: koi external font/inline style nahi (style-src 'self').
+ shopkeeper_app/lib/core/theme.dart
+    -> refreshed Material 3 theme (cards, inputs, buttons, chips, dialogs,
+       nav bar, FAB, snackbar). primary / ink / mint names unchanged.
+       New consts: primaryLight, surfaceTint, lineColor, mutedText.
+ shopkeeper_app/lib/widgets/common.dart
+    -> Section icon chip, softer pills, notice, TicketTile gradient icon.
+ shopkeeper_app/lib/features/home/home.dart
+    -> dashboard metric cards: nicer look + 4 columns on wide screens
+       (2 on phones).
+ shopkeeper_app/lib/features/auth/auth_page.dart
+    -> gradient logo + title styling only.
+
+HOW TO APPLY
+ ZIP ko project root me extract karein (overwrite allow). Phir:
+   customer web:  npm --prefix customer_web run build   (ya npm run dev)
+   Flutter:       flutter run  (hot restart: R)
+
+NOT TESTED: is environment me Flutter SDK aur node_modules nahi the, isliye
+build/run test nahi ho saka. CSS ki braces check ki hain. Agar Flutter me
+koi compile error aaye to error message bhej dein.

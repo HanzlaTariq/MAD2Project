@@ -133,8 +133,19 @@ class _AuthPageState extends State<AuthPage> {
                 child: Container(
                   padding: const EdgeInsets.all(15),
                   decoration: BoxDecoration(
-                    color: primary,
-                    borderRadius: BorderRadius.circular(20),
+                    gradient: const LinearGradient(
+                      colors: [primary, primaryLight],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x4D0B6B57),
+                        blurRadius: 22,
+                        offset: Offset(0, 10),
+                      ),
+                    ],
                   ),
                   child: const Icon(
                     Icons.verified_user_outlined,
@@ -147,8 +158,9 @@ class _AuthPageState extends State<AuthPage> {
               const Text(
                 'RepairProof',
                 style: TextStyle(
-                  fontSize: 31,
+                  fontSize: 32,
                   fontWeight: FontWeight.w800,
+                  letterSpacing: -0.8,
                   color: ink,
                 ),
               ),

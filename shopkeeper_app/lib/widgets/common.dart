@@ -25,22 +25,30 @@ class Section extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Card(
     child: Padding(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               if (icon != null) ...[
-                Icon(icon, color: primary, size: 20),
-                const SizedBox(width: 10),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: mint,
+                    borderRadius: BorderRadius.circular(11),
+                  ),
+                  child: Icon(icon, color: primary, size: 19),
+                ),
+                const SizedBox(width: 12),
               ],
               Expanded(
                 child: Text(
                   title,
                   style: const TextStyle(
                     fontSize: 18,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.3,
                     color: ink,
                   ),
                 ),
@@ -62,6 +70,7 @@ class OverduePill extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
     decoration: BoxDecoration(
       color: const Color(0xFFFDE4E1),
+      border: Border.all(color: const Color(0xFFF7C9C3)),
       borderRadius: BorderRadius.circular(20),
     ),
     child: const Text(
@@ -85,6 +94,9 @@ class StatusPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
       decoration: BoxDecoration(
         color: waiting ? const Color(0xFFFFF3DC) : mint,
+        border: Border.all(
+          color: waiting ? const Color(0xFFF5DFA8) : const Color(0xFFCFE8DA),
+        ),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
@@ -132,7 +144,12 @@ Widget info(String title, String value) => Padding(
     children: [
       Text(
         title,
-        style: const TextStyle(fontSize: 11, color: Color(0xFF697E72)),
+        style: const TextStyle(
+          fontSize: 11.5,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.2,
+          color: mutedText,
+        ),
       ),
       const SizedBox(height: 3),
       SelectableText(
@@ -148,13 +165,17 @@ Widget notice(String text, {bool error = false}) => Container(
   padding: const EdgeInsets.all(14),
   decoration: BoxDecoration(
     color: error ? const Color(0xFFFFEEEE) : mint,
-    borderRadius: BorderRadius.circular(12),
+    border: Border.all(
+      color: error ? const Color(0xFFF6CCCC) : const Color(0xFFCFE8DA),
+    ),
+    borderRadius: BorderRadius.circular(14),
   ),
   child: Text(
     text,
     style: TextStyle(
       color: error ? Colors.red.shade900 : primary,
       fontSize: 13,
+      height: 1.4,
     ),
   ),
 );
@@ -164,6 +185,7 @@ void showError(Object e) => Get.snackbar(
   snackPosition: SnackPosition.BOTTOM,
   duration: const Duration(seconds: 6),
   backgroundColor: const Color(0xFFFFECEC),
+  borderRadius: 14,
   margin: const EdgeInsets.all(16),
 );
 
@@ -174,7 +196,7 @@ class TicketTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Card(
     child: InkWell(
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(20),
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.all(17),
@@ -186,12 +208,16 @@ class TicketTile extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: mint,
-                    borderRadius: BorderRadius.circular(12),
+                    gradient: const LinearGradient(
+                      colors: [primary, primaryLight],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Icon(
                     Icons.phone_android_rounded,
-                    color: primary,
+                    color: Colors.white,
                   ),
                 ),
                 const SizedBox(width: 13),
@@ -202,15 +228,16 @@ class TicketTile extends StatelessWidget {
                       Text(
                         ticket['customerName'] ?? '',
                         style: const TextStyle(
-                          fontWeight: FontWeight.w700,
+                          fontWeight: FontWeight.w800,
                           fontSize: 16,
+                          color: ink,
                         ),
                       ),
                       Text(
                         ticket['device'] ?? '',
                         style: const TextStyle(
-                          color: Color(0xFF61786A),
-                          fontSize: 12,
+                          color: mutedText,
+                          fontSize: 12.5,
                         ),
                       ),
                     ],

@@ -146,7 +146,8 @@ class HomePage extends GetView<HomeController> {
                       const SizedBox(height: 22),
                       LayoutBuilder(
                         builder: (context, c) {
-                          final width = (c.maxWidth - 12) / 2;
+                          final columns = c.maxWidth >= 720 ? 4 : 2;
+                          final width = (c.maxWidth - 12 * (columns - 1)) / columns;
                           return Wrap(
                             spacing: 12,
                             runSpacing: 12,
@@ -378,13 +379,27 @@ class HomePage extends GetView<HomeController> {
           padding: const EdgeInsets.all(17),
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: const Color(0xFFDDEAE3)),
-            borderRadius: BorderRadius.circular(17),
+            border: Border.all(color: lineColor),
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x140B6B57),
+                blurRadius: 18,
+                offset: Offset(0, 6),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(icon, color: primary, size: 24),
+              Container(
+                padding: const EdgeInsets.all(9),
+                decoration: BoxDecoration(
+                  color: mint,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: primary, size: 22),
+              ),
               const SizedBox(height: 15),
               Text(
                 value,
@@ -397,7 +412,7 @@ class HomePage extends GetView<HomeController> {
               const SizedBox(height: 3),
               Text(
                 label,
-                style: const TextStyle(fontSize: 12, color: Color(0xFF61786A)),
+                style: const TextStyle(fontSize: 12.5, color: mutedText),
               ),
             ],
           ),
