@@ -1,10 +1,10 @@
 import {useState,type FormEvent} from 'react';
-import {post} from './api';
+import {post,uuid} from './api';
 export function Account(){
  const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  async function submit(e:FormEvent){e.preventDefault();setBusy(true);setMessage('');try{
   const session=await post<{token:string}>('/auth/login',{email,password});
-  const result=await post<{message:string}>('/owner/deleteAccount',{requestId:crypto.randomUUID(),confirmation:'DELETE MY ACCOUNT',password},session.token);setMessage(result.message);setPassword('');
+  const result=await post<{message:string}>('/owner/deleteAccount',{requestId:uuid(),confirmation:'DELETE MY ACCOUNT',password},session.token);setMessage(result.message);setPassword('');
  }catch(e){setMessage(e instanceof Error?e.message:'Request failed.');}finally{setBusy(false);}}
  return <section className="card narrow"><p className="eyebrow">ACCOUNT & DATA</p><h1>Delete your RepairProof account</h1><p>This is for shop owners. Your account, repair records, private links and photos will be removed within 7–8 days. Download receipts you need before requesting deletion. Access to the shop stops immediately.</p><form onSubmit={submit}><label>Email<input type="email" autoComplete="username" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Password<input type="password" autoComplete="current-password" minLength={6} required value={password} onChange={e=>setPassword(e.target.value)}/></label><label className="check"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> I understand that deletion removes the entire shop and all repair records.</label><button className="danger" disabled={busy||!confirmed}>{busy?'Submitting…':'Request account deletion'}</button></form>{message&&<p role="status" className="notice">{message}</p>}<p className="small">Customers without an account: ask the shop listed on your receipt to handle your data request.</p></section>;
 }

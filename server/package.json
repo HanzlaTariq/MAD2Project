@@ -17,6 +17,7 @@
   "dependencies": {
     "better-sqlite3": "^12.2.0",
     "express": "^5.2.1",
+    "repairproof-workspace": "file:..",
     "sharp": "^0.35.5",
     "zod": "^4.6.5"
   },

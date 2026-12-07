@@ -10,7 +10,8 @@
   "dependencies": {
     "lucide-react": "^1.51.0",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "repairproof-workspace": "file:.."
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
